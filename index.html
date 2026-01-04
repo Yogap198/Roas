@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Kalkulator Target ROAS Shopee</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Menggunakan font Inter untuk kesan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="logo-area">
+                <div class="icon-box">📊</div>
+                <div>
+                    <h1>Kalkulator Target ROAS</h1>
+                    <p class="subtitle">Hitung profitabilitas iklan Shopee Anda</p>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="step-list">
+                    <div class="step active" data-step="1">1</div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">2</div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">3</div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="4">4</div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="5">5</div>
+                </div>
+            </div>
+        </header>
+
+        <main id="app-content">
+            <!-- Step 1: Penjelasan ROAS -->
+            <section class="step-content active" id="step-1">
+                <h2>Apa itu ROAS?</h2>
+                <p class="description">ROAS (Return on Ad Spend) adalah rasio untuk mengukur seberapa banyak omzet yang dihasilkan dari setiap rupiah yang dikeluarkan untuk iklan.</p>
+                
+                <div class="info-card">
+                    <p><strong>Contoh:</strong> ROAS 4 berarti setiap <span>Rp1</span> biaya iklan menghasilkan <span>Rp4</span> penjualan.</p>
+                </div>
+
+                <div class="status-legend">
+                    <div class="legend-item"><span class="dot red"></span> < 3: Rugi</div>
+                    <div class="legend-item"><span class="dot yellow"></span> 3-4: BEP</div>
+                    <div class="legend-item"><span class="dot green"></span> > 4: Aman</div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary next-btn">Mulai Hitung</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Harga Jual -->
+            <section class="step-content" id="step-2">
+                <h2>Harga Jual Produk</h2>
+                <p class="description">Masukkan harga jual produk Anda setelah dipotong diskon coret.</p>
+                
+                <div class="input-group">
+                    <label>Harga Jual (Rp)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">Rp</span>
+                        <input type="number" id="hargaJual" placeholder="100000">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary back-btn">Kembali</button>
+                    <button class="btn btn-primary next-btn">Lanjut</button>
+                </div>
+            </section>
+
+            <!-- Step 3: HPP -->
+            <section class="step-content" id="step-3">
+                <h2>HPP Produk</h2>
+                <p class="description">Modal produk termasuk biaya packing dan operasional lainnya.</p>
+                
+                <div class="input-group">
+                    <label>HPP per pcs (Rp)</label>
+                    <div class="input-wrapper">
+                        <span class="prefix">Rp</span>
+                        <input type="number" id="hpp" placeholder="60000">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary back-btn">Kembali</button>
+                    <button class="btn btn-primary next-btn">Lanjut</button>
+                </div>
+            </section>
+
+            <!-- Step 4: Biaya Admin -->
+            <section class="step-content" id="step-4">
+                <h2>⚙️ Biaya Admin Shopee</h2>
+                <p class="description">Atur persentase biaya sesuai kategori toko Anda.</p>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Biaya Admin (%)</label>
+                        <input type="number" id="adminFee" placeholder="4">
+                    </div>
+                    <div class="input-group">
+                        <label>Layanan Tambahan (%)</label>
+                        <input type="number" id="serviceFee" placeholder="2">
+                    </div>
+                </div>
+
+                <div class="link-ref">
+                    <p>Cek kategori biaya di sini:</p>
+                    <a href="https://shopeeseller-j84agbe73-yogap198s-projects.vercel.app/" target="_blank">👉 Shopee Seller Reference</a>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary back-btn">Kembali</button>
+                    <button class="btn btn-primary next-btn">Lanjut</button>
+                </div>
+            </section>
+
+            <!-- Step 5: Target ROAS -->
+            <section class="step-content" id="step-5">
+                <h2>Target ROAS</h2>
+                <p class="description">Berapa target ROAS yang ingin Anda capai?</p>
+                
+                <div class="roas-selector">
+                    <button class="roas-btn" data-val="3">3</button>
+                    <button class="roas-btn active" data-val="4">4</button>
+                    <button class="roas-btn" data-val="5">5</button>
+                </div>
+                
+                <div class="input-group">
+                    <label>Atau input custom ROAS</label>
+                    <input type="number" id="customRoas" placeholder="Contoh: 4.5">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary back-btn">Kembali</button>
+                    <button class="btn btn-primary" id="calculate-btn">Hitung Sekarang</button>
+                </div>
+            </section>
+
+            <!-- Result Section (Hidden by Default) -->
+            <section class="result-content" id="result-view">
+                <div class="result-header">
+                    <h3>Hasil Perhitungan</h3>
+                    <div id="profit-badge" class="badge">AMAN</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="res-item main">
+                        <p>Estimasi Profit Bersih / pcs</p>
+                        <h4 id="res-profit">Rp0</h4>
+                    </div>
+                    <div class="res-grid">
+                        <div class="res-sub">
+                            <p>Maks. Biaya Iklan</p>
+                            <span id="res-max-ads">Rp0</span>
+                        </div>
+                        <div class="res-sub">
+                            <p>Estimasi Omzet</p>
+                            <span id="res-omzet">Rp0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Feature -->
+                <div class="wa-section">
+                    <h4>Kirim Hasil ke WhatsApp</h4>
+                    <div class="input-group">
+                        <input type="tel" id="wa-number" placeholder="628123456789">
+                        <p class="helper">Format: 628... atau 08...</p>
+                    </div>
+                    <button class="btn btn-wa" id="send-wa">📤 Kirim ke WhatsApp</button>
+                </div>
+
+                <button class="btn btn-outline" id="reset-btn">Hitung Produk Lain</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2025 by Yoga Pangestu</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
